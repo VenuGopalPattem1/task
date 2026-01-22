@@ -25,6 +25,16 @@ public class Main {
     return "Expense not found";
     }
 
+    public void expenseByDate(LocalDate date){
+        int ans=0;
+        for(Expense e:li){
+            if(e.getDate().isEqual(date)){
+                ans+=e.amount;
+            }
+        }
+        System.out.println("Expense on this "+date+"  is :"+ans);
+    }
+
     public void expenseByCategory(){
         int food=0,trans=0,shop=0,ent=0,util=0,others=0;
         for(Expense e:li){
@@ -63,6 +73,8 @@ public class Main {
 
         System.out.println(x);
         m.expenseByCategory();
+        System.out.println("--------------------------");
+        m.expenseByDate(LocalDate.of(2025, 11, 28));
         System.out.println("--------------------------");
 
     }
